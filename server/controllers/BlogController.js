@@ -2,6 +2,7 @@ import fs from "fs";
 import imagekit from "../config/imagekit.js";
 import Blog from "../models/Blog.js";
 import Comment from "../models/Comment.js";
+import main from "../config/gemini.js";
 
 export const addBlog = async (req, res) => {
   try {
@@ -139,7 +140,7 @@ export const addComment = async (req, res) => {
 
 export const  getBlogComment =async (req, res) => {
   try {
-    const { blogId } = req.params;
+    const { blogId } = req.body;
     const comments = await Comment.find({ blog: blogId, isApproved: true }).sort({ createdAt: -1 });
     res.json({ success: true, comments });
   } catch (error) {
@@ -150,4 +151,17 @@ export const  getBlogComment =async (req, res) => {
   }
 }
 
+
+export const generateContent = async (req, res) => {
+  try {
+    const { prompt } = req.body;
+    const content = await main(prompt  + 'generate a blog content for this topic in simple text format');
+    res.json({ success: true, content });
+  } catch (error) {
+    console.log("Error generating content:", error);
+    res
+      .status(500)
+      .json({ success: false, message: error.message, error });
+  }
+};
 

@@ -1,5 +1,5 @@
 import express from "express";
-import { addBlog, addComment, deleteBlogById, getAllBlog, getBlogById, getBlogComment, togglePublish } from "../controllers/BlogController.js";
+import { addBlog, addComment, deleteBlogById, generateContent, getAllBlog, getBlogById, getBlogComment, togglePublish } from "../controllers/BlogController.js";
 import upload from "../middleware/multer.js";
 import auth from "../middleware/auth.js";
 
@@ -14,5 +14,8 @@ blogRouter.post("/toggle-publish",auth, togglePublish);
 
 blogRouter.post("/add-comment",addComment);
 blogRouter.post("/comment",getBlogComment);
+
+
+blogRouter.post("/generate-content",auth,  generateContent);
 
 export default blogRouter;
